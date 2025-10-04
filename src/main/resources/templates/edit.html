@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div class="all">
+<style>
+body
+{
+background-image: url("https://c1.wallpaperflare.com/preview/728/55/679/agency-business-business-man-business-meeting.jpg");
+
+background-position: center left;
+background-size: cover;
+background-repeat: no-repeat;
+}
+.all
+{
+margin: 3% 0% 2% 32%;
+
+}
+.forms
+{
+border:2px solid black;
+width:35%;
+padding:1% 0% 3% 6%;background: white;
+}
+button
+{
+margin:10% 4% 2% 16%;
+width:170px;
+height:60px;
+border-radius: 2%;
+background:rgb(94, 89, 234);
+border:1px solid rgb(87, 96, 231);
+box-shadow: 3px 3px 3px gray;
+}
+input
+{
+height: 30px;
+width:80%
+}
+h1
+{
+margin:1% 0% 2% 5%;
+}
+</style>
+<div class="forms">
+<h1>edit user</h1>
+
+<form th:action="@{/users/updateuser/{id}(id=${user.id})}" method="post" th:object="${user}">
+<h3>Name :</h3>
+<input type="text" placeholder="enter name" th:field="*{name}" required>
+<h3>Email :</h3>
+<input type="email" placeholder="enter email" th:field="*{email}" required>
+
+<button type="submit">Edit</button>
+</div>
+</div>
+</form>
+</body>
+</html>
